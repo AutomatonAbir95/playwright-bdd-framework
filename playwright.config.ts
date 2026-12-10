@@ -63,21 +63,37 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
+    baseURL: process.env.BASE_URL ?? 'https://rahulshettyacademy.com',
     testIdAttribute: 'data-test',
-    headless: true,
+    headless: false,
     actionTimeout: 15_000,
     navigationTimeout: 30_000,
     // Only keep evidence for failures.
-    screenshot: 'only-on-failure',
+    screenshot: { mode: 'on', fullPage: true },
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
+    viewport: null,
+    launchOptions: {
+      args: ['--start-maximized'],
+    },
   },
 
   // Local runs use chromium only (fast). CI runs all three through a build matrix.
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+        deviceScaleFactor: undefined,
+        viewport: null,
+        launchOptions: {
+          args: ['--start-maximized', '--disable-blink-features=AutomationControlled'],
+          ignoreDefaultArgs: ['--enable-automation'],
+        },
+      },
+    },
+    /* { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } }, */
   ],
 });

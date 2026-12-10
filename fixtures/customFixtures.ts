@@ -10,6 +10,7 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { credentials } from '../utils/env';
+import { GreenKartHome } from '../pages/GreenKartPages/GreenKartHome';
 
 /** Cookies and local storage of a logged-in browser, as Playwright saves them. */
 type AuthState = Awaited<ReturnType<BrowserContext['storageState']>>;
@@ -19,6 +20,7 @@ type PageFixtures = {
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  greenKartHome: GreenKartHome;
 };
 
 type WorkerFixtures = {
@@ -30,6 +32,7 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
+  greenKartHome: async ({ page }, use) => use(new GreenKartHome(page)),
 
   // Logs in through the UI once per worker, in a throwaway browser context, and keeps the
   // session (Playwright's storageState). Scenarios that need a logged-in user load it instead
