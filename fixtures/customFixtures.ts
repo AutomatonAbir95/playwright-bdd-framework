@@ -4,7 +4,7 @@
 // Edit this file when: you add a new page object (add it to PageFixtures and to test.extend).
 import { test as base, createBdd } from 'playwright-bdd';
 import { expect } from '@playwright/test';
-import type { BrowserContext } from '@playwright/test';
+import type { BrowserContext, Page, PageScreenshotOptions, TestInfo } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
@@ -21,6 +21,7 @@ type PageFixtures = {
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
   greenKartHome: GreenKartHome;
+  takeScreenShot: TakeScreenshot;
 };
 
 type WorkerFixtures = {
@@ -33,6 +34,11 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
   greenKartHome: async ({ page }, use) => use(new GreenKartHome(page)),
+
+  // Screenshot fixture
+  takeScreenShot: async ({ page }, use, testInfo) => {
+    await use(screenshotHelper(page, testInfo));
+  },
 
   // Logs in through the UI once per worker, in a throwaway browser context, and keeps the
   // session (Playwright's storageState). Scenarios that need a logged-in user load it instead
@@ -59,3 +65,16 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
 
 export const { Given, When, Then } = createBdd(test);
 export { expect } from '@playwright/test';
+
+// Function for on demand screenshot
+type TakeScreenshot = (name: string, options?: PageScreenshotOptions) => Promise<Buffer>;
+function screenshotHelper(page: Page, testInfo: TestInfo): TakeScreenshot {
+  return async (name: string) => {
+    const filePath = testInfo.outputPath(`${name}.png`);
+    const buffer = await page.screenshot({
+      path: filePath,
+    });
+    await testInfo.attach(name, { body: buffer, contentType: 'image/png' });
+    return buffer;
+  };
+}

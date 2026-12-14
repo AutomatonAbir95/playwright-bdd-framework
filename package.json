@@ -70,5 +70,8 @@
     "*.{md,json,yml,yaml,mjs}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "winston": "^3.19.0"
   }
 }

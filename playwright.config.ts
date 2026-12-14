@@ -19,6 +19,8 @@ dotenv.config({
   quiet: true,
 });
 
+export const logDirectory = process.env.LOG_DIR;
+
 // bddgen turns the .feature files into specs; this returns the folder they are written to.
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
