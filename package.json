@@ -12,6 +12,7 @@
   ],
   "private": true,
   "scripts": {
+    "run:tag": "bddgen && playwright test --grep @AbirTest",
     "bddgen": "bddgen",
     "test": "bddgen && playwright test --project=chromium",
     "test:all-browsers": "bddgen && playwright test",

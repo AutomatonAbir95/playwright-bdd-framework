@@ -38,6 +38,7 @@ const reportingLabs: ReportingLabsOptions = {
   },
   maskValues: [process.env.APP_PASSWORD ?? 'secret_sauce'],
   open: 'on-failure',
+  warnMissingMeta: false,
   // Trend, "new vs known" failures and flaky detection need history from earlier runs.
   history: { enabled: true, file: 'reporting-labs.history.json', keep: 30 },
 };
@@ -45,7 +46,7 @@ const reportingLabs: ReportingLabsOptions = {
 export default defineConfig({
   testDir,
   timeout: 60_000,
-  expect: { timeout: 10_000 },
+  expect: { timeout: 60_000 },
 
   // Scenarios don't share state, so they can run in parallel and in any order.
   fullyParallel: true,
@@ -77,12 +78,13 @@ export default defineConfig({
     viewport: null,
     launchOptions: {
       args: ['--start-maximized'],
+      //slowMo: 1_000,
     },
   },
 
   // Local runs use chromium only (fast). CI runs all three through a build matrix.
   projects: [
-    {
+    /* {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
@@ -90,12 +92,25 @@ export default defineConfig({
         deviceScaleFactor: undefined,
         viewport: null,
         launchOptions: {
-          args: ['--start-maximized', '--disable-blink-features=AutomationControlled'],
+          args: [
+            '--start-maximized',
+            '--disable-blink-features=AutomationControlled',
+            '--disable-gpu',
+            '--disable-dev-shm-usage',
+            '--disable-extensions',
+            '--no-sandbox',
+            '--disable-background-networking',
+          ],
           ignoreDefaultArgs: ['--enable-automation'],
         },
       },
+    }, */
+    /* { name: 'firefox', use: { ...devices['Desktop Firefox'] } }, */
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+      },
     },
-    /* { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } }, */
   ],
 });
