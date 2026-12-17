@@ -77,7 +77,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     viewport: null,
     launchOptions: {
-      args: ['--start-maximized'],
+      //args: ['--start-maximized'],
       //slowMo: 1_000,
     },
   },
