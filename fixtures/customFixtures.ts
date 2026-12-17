@@ -11,6 +11,7 @@ import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { credentials } from '../utils/env';
 import { GreenKartHome } from '../pages/GreenKartPages/GreenKartHome';
+import { PracticeWebPage } from '../pages/PracticeWebPage/PracticeWebPage';
 
 /** Cookies and local storage of a logged-in browser, as Playwright saves them. */
 type AuthState = Awaited<ReturnType<BrowserContext['storageState']>>;
@@ -21,6 +22,7 @@ type PageFixtures = {
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
   greenKartHome: GreenKartHome;
+  practiceWebPage: PracticeWebPage;
   takeScreenShot: TakeScreenshot;
 };
 
@@ -34,6 +36,7 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
   greenKartHome: async ({ page }, use) => use(new GreenKartHome(page)),
+  practiceWebPage: async ({ page }, use) => use(new PracticeWebPage(page)),
 
   // Screenshot fixture
   takeScreenShot: async ({ page }, use, testInfo) => {

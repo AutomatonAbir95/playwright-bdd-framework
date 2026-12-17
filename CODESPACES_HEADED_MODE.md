@@ -107,9 +107,29 @@ DISPLAY=:99 npx playwright open -b chromium http://127.0.0.1:9323
 
 The report will appear inside the noVNC virtual desktop.
 
+Start the reportingLabs report server:
+
+```bash
+cd /workspaces/playwright-bdd-framework
+
+python3 -m http.server 9324 \
+  --bind 127.0.0.1 \
+  --directory reporting-labs
+```
+
+Keep this terminal running.
+
+Open reportingLabs in Chromium on the virtual desktop:
+
+```bash
+DISPLAY=:99 npx playwright open -b chromium http://127.0.0.1:9324/index.html
+```
+
+The reportingLabs report is available at `reporting-labs/index.html` after a test run.
+
 ## 9. Stop the services
 
-Press `Ctrl+C` in the report-server terminal and in each terminal running Xvfb, x11vnc, or noVNC.
+Press `Ctrl+C` in the report-server terminals and in each terminal running Xvfb, x11vnc, or noVNC.
 
 Alternatively, stop the services by process name:
 
@@ -136,11 +156,23 @@ Then terminate the reported process ID:
 kill <PID>
 ```
 
+Stop the reportingLabs HTTP server:
+
+```bash
+pgrep -af 'python3 -m http.server 9324'
+```
+
+Then terminate the reported process ID:
+
+```bash
+kill <PID>
+```
+
 ## 10. Verify everything stopped
 
 ```bash
 ps -eo pid,cmd | grep -E '[X]vfb|[x]11vnc|[n]ovnc_proxy|[w]ebsockify|[p]laywright show-report'
-ss -ltnp | grep -E ':(5900|6080|9323)\b'
+ss -ltnp | grep -E ':(5900|6080|9323|9324)\b'
 ```
 
 The commands should return no matching processes or listening ports.
