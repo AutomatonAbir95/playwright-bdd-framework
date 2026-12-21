@@ -39,8 +39,8 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   practiceWebPage: async ({ page }, use) => use(new PracticeWebPage(page)),
 
   // Screenshot fixture
-  takeScreenShot: async ({ page }, use, testInfo) => {
-    await use(screenshotHelper(page, testInfo));
+  takeScreenShot: async ({ context, page }, use, testInfo) => {
+    await use(screenshotHelper(context, page, testInfo));
   },
 
   // Logs in through the UI once per worker, in a throwaway browser context, and keeps the
@@ -70,11 +70,35 @@ export const { Given, When, Then } = createBdd(test);
 export { expect } from '@playwright/test';
 
 // Function for on demand screenshot
-type TakeScreenshot = (name: string, options?: PageScreenshotOptions) => Promise<Buffer>;
-function screenshotHelper(page: Page, testInfo: TestInfo): TakeScreenshot {
-  return async (name: string) => {
+type TakeScreenshot = (
+  name: string,
+  targetPage?: Page,
+  options?: PageScreenshotOptions,
+) => Promise<Buffer>;
+function screenshotHelper(
+  context: BrowserContext,
+  defaultPage: Page,
+  testInfo: TestInfo,
+): TakeScreenshot {
+  return async (name: string, targetPage?: Page, options?: PageScreenshotOptions) => {
+    let screenshotPage = targetPage;
+    if (!screenshotPage) {
+      screenshotPage = defaultPage;
+      for (const currentPage of context.pages()) {
+        if (currentPage.isClosed()) continue;
+
+        const isFocused = await currentPage.evaluate(() => document.hasFocus());
+
+        if (isFocused) {
+          screenshotPage = currentPage;
+          break;
+        }
+      }
+    }
+
     const filePath = testInfo.outputPath(`${name}.png`);
-    const buffer = await page.screenshot({
+    const buffer = await screenshotPage.screenshot({
+      ...options,
       path: filePath,
     });
     await testInfo.attach(name, { body: buffer, contentType: 'image/png' });

@@ -4,3 +4,5 @@ Feature: Practice Page Feature
   Scenario: Practice Webpage Actions
     Given User navigates to Practice Webpage
     And User switches to New window and then back to Old window
+    And User switches to New tab and then back to Old tab
+    And User Confirms an "Alert" button with text "TestAbir"
