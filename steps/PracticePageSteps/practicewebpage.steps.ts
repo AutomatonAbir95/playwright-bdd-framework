@@ -71,3 +71,16 @@ Given(
     await practiceWebPage.clickOnButton(btnName);
   },
 );
+
+Given(
+  'User performs a mouse hover action on {string} button',
+  async ({ page, takeScreenShot, practiceWebPage }, btnName: string) => {
+    await practiceWebPage.hoverOverButton(btnName);
+    await takeScreenShot('MouseHover');
+    Logger.info('Mouse Hover clicked');
+    await practiceWebPage.clickOnLink('Reload');
+    Logger.info('Clicked on Reload');
+    await page.waitForURL('/AutomationPractice/');
+    Logger.info('Page reloaded');
+  },
+);

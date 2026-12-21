@@ -28,4 +28,8 @@ export class PracticeWebPage extends BasePage {
   async fillNameBox(text: string): Promise<void> {
     await this.nameBox.fill(text);
   }
+
+  async hoverOverButton(btnName: string): Promise<void> {
+    await this.openWindow(btnName).hover();
+  }
 }
