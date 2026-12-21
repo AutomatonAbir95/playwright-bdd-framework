@@ -84,7 +84,7 @@ export default defineConfig({
 
   // Local runs use chromium only (fast). CI runs all three through a build matrix.
   projects: [
-    /* {
+    {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
@@ -104,13 +104,15 @@ export default defineConfig({
           ignoreDefaultArgs: ['--enable-automation'],
         },
       },
-    }, */
+    },
     /* { name: 'firefox', use: { ...devices['Desktop Firefox'] } }, */
-    {
+    /* {
       name: 'webkit',
       use: {
         ...devices['Desktop Safari'],
+        deviceScaleFactor: undefined,
+        viewport: null,
       },
-    },
+    }, */
   ],
 });

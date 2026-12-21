@@ -6,3 +6,5 @@ Feature: Practice Page Feature
     And User switches to New window and then back to Old window
     And User switches to New tab and then back to Old tab
     And User Confirms an "Alert" button with text "TestAbir"
+    And User Dismiss an "Confirm" button with text "TestAbir"
+    And User performs a mouse hover action on "Mouse Hover" button

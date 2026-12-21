@@ -1,4 +1,4 @@
-import { Given } from '../../fixtures/customFixtures';
+import { expect, Given } from '../../fixtures/customFixtures';
 import Logger from '../../utils/Logger';
 
 Given('User navigates to Practice Webpage', async ({ practiceWebPage }) => {
@@ -46,13 +46,28 @@ Given(
 
 Given(
   'User Confirms an {string} button with text {string}',
-  async ({ takeScreenShot, practiceWebPage }, btnName: string, text: string) => {
-    //await page.pause();
+  async ({ page, practiceWebPage }, btnName: string, text: string) => {
     await practiceWebPage.fillNameBox(text);
+    page.once('dialog', async (alert) => {
+      const info: string = `Hello ${text}, share this practice page and share your knowledge`;
+      expect(alert.message()).toBe(info);
+      Logger.info('Alert info is:- ' + info);
+      await alert.accept();
+    });
     await practiceWebPage.clickOnButton(btnName);
-    await takeScreenShot('Alert');
-    /* const dialogPromise = await page.waitForEvent('dialog');
-    //await takeScreenShot('Alert opened');
-    dialogPromise.accept(); */
+  },
+);
+
+Given(
+  'User Dismiss an {string} button with text {string}',
+  async ({ page, practiceWebPage }, btnName: string, text: string) => {
+    await practiceWebPage.fillNameBox(text);
+    page.once('dialog', async (alert) => {
+      const info: string = `Hello ${text}, Are you sure you want to confirm?`;
+      expect(alert.message()).toBe(info);
+      Logger.info('Alert info is:- ' + info);
+      await alert.dismiss();
+    });
+    await practiceWebPage.clickOnButton(btnName);
   },
 );
