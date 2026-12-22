@@ -95,3 +95,26 @@ Then(
     Logger.info(`Selected country is:- ${country}`);
   },
 );
+
+Then('User Selects {string}', async ({ practiceWebPage, takeScreenShot }, dropDown: string) => {
+  await practiceWebPage.selectDropDownByText(dropDown);
+  await takeScreenShot('SelectDropDown');
+  Logger.info(`Dropdown Selected ${dropDown}`);
+});
+
+Then('User checks multiple options', async ({ practiceWebPage, takeScreenShot }) => {
+  for (const li of await practiceWebPage.multipleOption('Checkbox Example').all()) {
+    await li.check();
+  }
+  await takeScreenShot('multipleCheckbox');
+  Logger.info('Multiple checkbox Checked');
+});
+
+Then(
+  'User checks a radio button {string}',
+  async ({ practiceWebPage, takeScreenShot }, selectOption: string) => {
+    await practiceWebPage.selectRadioButton('Radio Button Example', selectOption);
+    await takeScreenShot('radioBtnSelected');
+    Logger.info('Radio Button Checked');
+  },
+);

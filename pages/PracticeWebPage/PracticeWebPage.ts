@@ -7,6 +7,8 @@ export class PracticeWebPage extends BasePage {
   readonly nameBox: Locator;
   readonly countryBox: Locator;
   readonly suggestedCountry: Locator;
+  readonly selectDropDown: Locator;
+  readonly multipleOption: (labelHeader: string) => Locator;
 
   constructor(page: Page) {
     super(page);
@@ -17,6 +19,9 @@ export class PracticeWebPage extends BasePage {
     this.suggestedCountry = this.countryBox.locator(
       'xpath=./ancestor::div[2]/following-sibling::ul/li',
     );
+    this.selectDropDown = page.locator('#dropdown-class-example');
+    this.multipleOption = (labelHeader: string) =>
+      page.locator(`xpath=//legend[text()='${labelHeader}']/following-sibling::label/input`);
   }
 
   async goto(): Promise<void> {
@@ -46,4 +51,12 @@ export class PracticeWebPage extends BasePage {
   async selectSuggestedCountry(): Promise<void> {
     await this.suggestedCountry.click();
   }
+
+  async selectDropDownByText(dropDown: string): Promise<void> {
+    await this.selectDropDown.selectOption(dropDown);
+  }
+
+  /*async selectRadioButton(locatorText: string, val: string): Promise<void> {
+    const dropLabel: Locator = multipleOption(locatorText).locator('xpath=./parent::label').filter({ hasText: val });
+  }*/
 }
