@@ -1,4 +1,4 @@
-import { expect, Given } from '../../fixtures/customFixtures';
+import { expect, Given, Then } from '../../fixtures/customFixtures';
 import Logger from '../../utils/Logger';
 
 Given('User navigates to Practice Webpage', async ({ practiceWebPage }) => {
@@ -82,5 +82,16 @@ Given(
     Logger.info('Clicked on Reload');
     await page.waitForURL('/AutomationPractice/');
     Logger.info('Page reloaded');
+  },
+);
+
+Then(
+  'User selects a suggested country {string}',
+  async ({ practiceWebPage, takeScreenShot }, country: string) => {
+    await practiceWebPage.fillSuggestedCountry(country);
+    await takeScreenShot('CountryList');
+    await practiceWebPage.selectSuggestedCountry();
+    await takeScreenShot('Selected Country');
+    Logger.info(`Selected country is:- ${country}`);
   },
 );

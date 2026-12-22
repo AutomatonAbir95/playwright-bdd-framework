@@ -8,3 +8,4 @@ Feature: Practice Page Feature
     And User Confirms an "Alert" button with text "TestAbir"
     And User Dismiss an "Confirm" button with text "TestAbir"
     And User performs a mouse hover action on "Mouse Hover" button
+    Then User selects a suggested country "Holy See (Vatican City State)"
