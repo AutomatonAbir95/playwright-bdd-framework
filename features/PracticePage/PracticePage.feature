@@ -12,3 +12,4 @@ Feature: Practice Page Feature
     Then User Selects "Option2"
     And User checks multiple options
     And User checks a radio button "Radio3"
+    And User switches to an iframe

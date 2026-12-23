@@ -9,6 +9,7 @@ export class PracticeWebPage extends BasePage {
   readonly suggestedCountry: Locator;
   readonly selectDropDown: Locator;
   readonly multipleOption: (labelHeader: string) => Locator;
+  readonly iFrame: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -22,6 +23,9 @@ export class PracticeWebPage extends BasePage {
     this.selectDropDown = page.locator('#dropdown-class-example');
     this.multipleOption = (labelHeader: string) =>
       page.locator(`xpath=//legend[text()='${labelHeader}']/following-sibling::label/input`);
+    this.iFrame = page
+      .frameLocator('#courses-iframe')
+      .getByRole('link', { name: 'Courses', exact: true });
   }
 
   async goto(): Promise<void> {

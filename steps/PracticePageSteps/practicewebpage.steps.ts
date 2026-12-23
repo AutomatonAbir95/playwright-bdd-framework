@@ -118,3 +118,10 @@ Then(
     Logger.info('Radio Button Checked');
   },
 );
+
+Then('User switches to an iframe', async ({ practiceWebPage, takeScreenShot }) => {
+  //await practiceWebPage.iFrame.scrollIntoViewIfNeeded();
+  await expect(practiceWebPage.iFrame).toHaveAttribute('href', /\/courses\/?$/);
+  Logger.info('Switched to Iframe successfully');
+  await takeScreenShot('iframe');
+});
