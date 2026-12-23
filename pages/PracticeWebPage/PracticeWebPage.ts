@@ -56,7 +56,18 @@ export class PracticeWebPage extends BasePage {
     await this.selectDropDown.selectOption(dropDown);
   }
 
-  /*async selectRadioButton(locatorText: string, val: string): Promise<void> {
-    const dropLabel: Locator = multipleOption(locatorText).locator('xpath=./parent::label').filter({ hasText: val });
-  }*/
+  async selectRadioButton(locatorText: string, val: string): Promise<void> {
+    let flag: boolean = false;
+    const rdBtn = await this.multipleOption(locatorText).all();
+    for (let i = 0; i < rdBtn.length; i++) {
+      const rdLabel: string = (
+        await this.multipleOption(locatorText).locator('xpath=./parent::label').nth(i).innerText()
+      ).trim();
+      if (rdLabel === val) {
+        await this.multipleOption(locatorText).nth(i).check();
+        flag = true;
+      }
+      if (flag) break;
+    }
+  }
 }
